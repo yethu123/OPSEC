@@ -183,20 +183,18 @@ Because Velociraptor is a legitimate tool, the evidence that identifies this act
 
 ## 7. Source IP addresses
 
-The original investigation flagged the following IPs as attempting ToolShell exploitation. Only the first two are tied to specific events in the evidence. The others are listed without per-request evidence in the source.
+The original investigation flagged the following IPs as attempting ToolShell exploitation. 
 
-| IP | Country | Organisation | Tied to evidence |
-|---|---|---|---|
-| `185.100.87[.]156` | Romania | FlokiNET | Yes: 19 Oct `ToolPane.aspx` request |
-| `192.121.162[.]45` | Japan | M247 Europe / EDIS | Yes: 22 Oct `start.aspx` ViewState request |
-| `174.138.92[.]189` | United States | DigitalOcean | No |
-| `142.93.220[.]243` | India | DigitalOcean | No |
-| `138.201.140[.]70` | Germany | Hetzner | No |
-| `91.196.152[.]130`, `91.196.152[.]131`, `91.196.152[.]255` | France | ONYPHE | No |
-| `195.184.76[.]41`, `195.184.76[.]249`, `195.184.76[.]251`, `195.184.76[.]252`, `195.184.76[.]253` | United States | ONYPHE | No |
-| `57.141.16[.]72` | United States | Meta Platforms | No |
-
-ONYPHE is an internet-exposure scanning service, and the Meta address may be crawler traffic, so these are weak indicators of attacker infrastructure. Blocking them is low-cost, but do not treat them as threat-actor attribution. Treat the two hosting-provider IPs in the first rows as the high-confidence sources.
+| IP | Country | Organisation |
+|---|---|---|
+| `185.100.87[.]156` | Romania | FlokiNET |
+| `192.121.162[.]45` | Japan | M247 Europe / EDIS |
+| `174.138.92[.]189` | United States | DigitalOcean |
+| `142.93.220[.]243` | India | DigitalOcean |
+| `138.201.140[.]70` | Germany | Hetzner |
+| `91.196.152[.]130`, `91.196.152[.]131`, `91.196.152[.]255` | France | ONYPHE |
+| `195.184.76[.]41`, `195.184.76[.]249`, `195.184.76[.]251`, `195.184.76[.]252`, `195.184.76[.]253` | United States | ONYPHE |
+| `57.141.16[.]72` | United States | Meta Platforms |
 
 ## 8. MITRE ATT&CK mapping
 
@@ -240,7 +238,7 @@ IOCs are defanged (`hxxps`, `[.]`). Refang before use in tooling. Values marked 
 
 | Type | Value |
 |---|---|
-| Source IP (exploitation) | `185.100.87[.]156` (19 Oct), `192.121.162[.]45` (22 Oct) |
+| Source IP (exploitation) | `185.100.87[.]156` , `192.121.162[.]45`  |
 | Other flagged IPs | See section 7 (low confidence; includes scanning services) |
 | Payload staging URL | `hxxps://vdfccjpnedujhrzscjtq[.]supabase[.]co/storage/v1/object/public/image/v4[.]msi` |
 | Velociraptor C2 (client config) † | `hxxps://auth[.]qgtxtebl[.]workers[.]dev/` |
